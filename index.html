@@ -302,6 +302,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <span class="eyebrow">A little time. A lot to take home.</span>
         <h3 style="font-size:1.6rem">Class schedule &amp; pricing</h3>
         <p class="lede">Classes for ages 4–7 are 1 hour. Classes for ages 8–18 are 2 hours. Choose an age group, then select a date and time. Classes run weekly from November 12, 2026, through January 31, 2027.</p>
+        <p class="lede"><b>Winter break workshops: Dec. 22, 23, 29 &amp; 30.</b> While schools are out, each age group meets once a day: ages 4–7 at 9:00–10:00 AM, ages 8–10 at 10:30 AM–12:30 PM, ages 11–13 at 1:00–3:00 PM, and ages 14–18 at 3:30–5:30 PM. These replace the regular weekly classes on those four days. Look for “Winter break workshop” in the date list.</p>
       </div>
       <div class="classes" id="classGrid"></div>
       <p class="note">Projects are examples, adapted to each learner. Materials are prepared to fit each class; larger builds may use prepared parts or continue across sessions.</p>
@@ -314,7 +315,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="wrap">
     <div class="weekly">
       <table>
-        <caption>Weekly pattern · Nov 12, 2026–Jan 31, 2027 · All times Eastern</caption>
+        <caption>Weekly pattern · Nov 12, 2026–Jan 31, 2027 · All times Eastern · Winter break workshop days (Dec 22, 23, 29, 30) follow their own schedule above</caption>
         <thead><tr><th>Day</th><th>Time</th><th>Class</th></tr></thead>
         <tbody id="weeklyBody"></tbody>
       </table>
@@ -495,19 +496,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <script>
 const CAPACITY=20, LOW=5;
 const CLASSES=[
- {id:"explorers",name:"Woodworking Explorers",ages:"Ages 4–7",price:75,pay:"https://square.link/u/kzi1OQ7s",blurb:"Sanding, glue, clamps, and decorating with pre-cut pieces. Power tools stay with the instructor.",projects:"Wooden robots, name plaques, simple vehicles",slots:[[4,"6:00–7:00 PM"],[6,"9:30–10:30 AM"]]},
- {id:"junior",name:"Junior Woodworkers",ages:"Ages 8–10",price:140,pay:"https://square.link/u/KGrVWIE5",pack:{price:420,pay:"https://square.link/u/DcnbDW6b"},blurb:"Measuring, hand tools, and fastening with guidance. Projects get a little more ambitious.",projects:"Birdhouses, pencil boxes, catapults",slots:[[1,"6:00–8:00 PM"],[3,"4:00–6:00 PM"],[6,"11:00 AM–1:00 PM"]]},
- {id:"beginning",name:"Beginning Woodworkers",ages:"Ages 11–13",price:180,pay:"https://square.link/u/mSLzZZwN",pack:{price:540,pay:"https://square.link/u/0suu1y30"},blurb:"Planning a build, accurate cuts, and finishing. Supervised tool use when ready.",projects:"Shelves, phone stands, toolboxes",slots:[[3,"6:30–8:30 PM"],[5,"6:00–8:00 PM"],[6,"1:30–3:30 PM"]]},
- {id:"practical",name:"Practical Woodworking",ages:"Ages 14–18",price:220,pay:"https://square.link/u/eNj82D82",pack:{price:660,pay:"https://square.link/u/lHUdr692"},blurb:"Joinery, finishing, and real furniture skills, with instructor-approved tool use.",projects:"Step stools, benches, cutting boards",slots:[[2,"5:30–7:30 PM"],[6,"4:00–6:00 PM"]]}
+ {id:"explorers",name:"Woodworking Explorers",ages:"Ages 4–7",price:75,pay:"https://square.link/u/kzi1OQ7s",blurb:"Sanding, glue, clamps, and decorating with pre-cut pieces. Power tools stay with the instructor.",projects:"Wooden robots, name plaques, simple vehicles",slots:[[4,"6:00–7:00 PM"],[6,"9:30–10:30 AM"]],extra:"9:00–10:00 AM"},
+ {id:"junior",name:"Junior Woodworkers",ages:"Ages 8–10",price:140,pay:"https://square.link/u/KGrVWIE5",pack:{price:420,pay:"https://square.link/u/DcnbDW6b"},blurb:"Measuring, hand tools, and fastening with guidance. Projects get a little more ambitious.",projects:"Birdhouses, pencil boxes, catapults",slots:[[1,"6:00–8:00 PM"],[3,"4:00–6:00 PM"],[6,"11:00 AM–1:00 PM"]],extra:"10:30 AM–12:30 PM"},
+ {id:"beginning",name:"Beginning Woodworkers",ages:"Ages 11–13",price:180,pay:"https://square.link/u/mSLzZZwN",pack:{price:540,pay:"https://square.link/u/0suu1y30"},blurb:"Planning a build, accurate cuts, and finishing. Supervised tool use when ready.",projects:"Shelves, phone stands, toolboxes",slots:[[3,"6:30–8:30 PM"],[5,"6:00–8:00 PM"],[6,"1:30–3:30 PM"]],extra:"1:00–3:00 PM"},
+ {id:"practical",name:"Practical Woodworking",ages:"Ages 14–18",price:220,pay:"https://square.link/u/eNj82D82",pack:{price:660,pay:"https://square.link/u/lHUdr692"},blurb:"Joinery, finishing, and real furniture skills, with instructor-approved tool use.",projects:"Step stools, benches, cutting boards",slots:[[2,"5:30–7:30 PM"],[6,"4:00–6:00 PM"]],extra:"3:30–5:30 PM"}
 ];
 /* No classes on these holidays. */
 const HOLIDAYS=new Set(["2026-11-11","2026-11-26","2026-11-27","2026-11-28","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01"]);
+/* Winter break workshop days: these replace the regular weekly classes on these dates. Each class runs once, at its "extra" time. */
+const BREAK_DAYS=new Set(["2026-12-22","2026-12-23","2026-12-29","2026-12-30"]);
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const fmt=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
 const startMin=t=>{const [a,b]=t.split("–");const m=a.match(/(\d+):(\d+)/);let h=+m[1]%12;if(/PM/.test(a)||(!/AM/.test(a)&&/PM/.test(b)))h+=12;return h*60+ +m[2]};
 /* Today in Virginia Beach time, so dates that have already started drop off the list. */
 function nowET(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {day:`${p.year}-${p.month}-${p.day}`,min:+p.hour*60+ +p.minute}}
-function datesFor(c){const out=[];for(let d=new Date(Date.UTC(2026,10,12));d<=new Date(Date.UTC(2027,0,31));d=new Date(d.getTime()+864e5)){for(const [dow,t] of c.slots){if(d.getUTCDay()===dow&&!HOLIDAYS.has(d.toISOString().slice(0,10)))out.push({key:c.id+"_"+d.toISOString().slice(0,10),day:d.toISOString().slice(0,10),start:startMin(t),label:`${fmt.format(d)} · ${t} ET`})}}return out}
+function datesFor(c){const out=[];for(let d=new Date(Date.UTC(2026,10,12));d<=new Date(Date.UTC(2027,0,31));d=new Date(d.getTime()+864e5)){const day=d.toISOString().slice(0,10);if(HOLIDAYS.has(day))continue;if(BREAK_DAYS.has(day)){if(c.extra)out.push({key:c.id+"_"+day,day,start:startMin(c.extra),label:`${fmt.format(d)} · ${c.extra} ET · Winter break workshop`});continue}for(const [dow,t] of c.slots){if(d.getUTCDay()===dow)out.push({key:c.id+"_"+day,day,start:startMin(t),label:`${fmt.format(d)} · ${t} ET`})}}return out}
 CLASSES.forEach(c=>c.dates=datesFor(c));
 const ALL={};CLASSES.forEach(c=>c.dates.forEach(s=>ALL[s.key]={...s,cls:c}));
 
