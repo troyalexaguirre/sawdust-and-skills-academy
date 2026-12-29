@@ -257,6 +257,11 @@ details p{padding-bottom:18px;color:var(--muted)}
 
 footer{border-top:1px solid var(--line);padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;grid-auto-flow:dense;margin:0}
+.gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--line);aspect-ratio:3/4}
+.gallery figure.wide{grid-column:span 2;aspect-ratio:3/2}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:720px){.gallery{grid-template-columns:repeat(2,1fr);gap:8px}}
 </style>
 
 <header>
@@ -266,7 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <span><b>sawdust &amp; skills</b><small>Academy · The next generation of makers</small></span>
     </a>
     <nav id="nav" aria-label="Main">
-      <a href="#classes">Our classes</a><a href="#schedule">Schedule &amp; pricing</a><a href="#format">The workshop</a><a href="#safety">Safety first</a><a href="#team">Our team</a><a href="#faq">FAQs</a>
+      <a href="#classes">Our classes</a><a href="#schedule">Schedule &amp; pricing</a><a href="#format">The workshop</a><a href="#safety">Safety first</a><a href="#photos">Photos</a><a href="#team">Our team</a><a href="#faq">FAQs</a>
     </nav>
     <a class="btn go" href="#classes">Sign up →</a>
     <button class="btn menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu ☰</button>
@@ -367,6 +372,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <li><div><b>Give tools and each other space.</b><span>Walk, carry tools safely, and stay focused. No horseplay in the shop.</span></div></li>
         <li><div><b>Stop, tidy, and tell.</b><span>Put tools away, keep the bench clear, and tell an instructor if anything feels unsafe.</span></div></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="photos" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">From our first class</span>
+        <h2>Real tools. Real projects.</h2>
+        <p class="lede">Scenes from our first winter break workshop, where a student built his own wooden tool tote from start to finish. Safety glasses on, wood clamped, an instructor right alongside.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="photos/class-assembly-1.jpg" alt="A student and instructor fit the sides of a wooden tool tote together" loading="lazy" decoding="async" width="900" height="1200"></figure>
+        <figure><img src="photos/class-jigsaw-1.jpg" alt="A student cuts a clamped board with a jigsaw while an instructor watches" loading="lazy" decoding="async" width="900" height="1200"></figure>
+        <figure><img src="photos/class-marking.jpg" alt="A student traces a handle template onto a board with an instructor's help" loading="lazy" decoding="async" width="900" height="1200"></figure>
+        <figure class="wide"><img src="photos/class-workbench.jpg" alt="The workbench with cut parts, clamps, glue and a finished tool tote" loading="lazy" decoding="async" width="1200" height="900"></figure>
+        <figure><img src="photos/class-assembly-2.jpg" alt="A student and instructor glue up the tote's frame" loading="lazy" decoding="async" width="900" height="1200"></figure>
+        <figure><img src="photos/class-template.jpg" alt="A student lines up the handle template on the tote's end piece" loading="lazy" decoding="async" width="900" height="1200"></figure>
+        <figure><img src="photos/class-checking-board.jpg" alt="A student in safety glasses checks a board for square" loading="lazy" decoding="async" width="900" height="1200"></figure>
+      </div>
     </div>
   </section>
 
